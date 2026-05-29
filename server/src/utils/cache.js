@@ -1,0 +1,1 @@
+const get = async (k) => null; const set = async (k, v) => true; const del = async (k) => true; module.exports = { get, set, del };

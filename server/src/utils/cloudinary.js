@@ -1,0 +1,1 @@
+const uploadImage = async (b) => ({ public_id: "demo", url: "https://res.cloudinary.com/demo/image/upload/sample.jpg" }); module.exports = { uploadImage };

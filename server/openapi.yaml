@@ -1,0 +1,265 @@
+openapi: 3.0.3
+info:
+  title: Shopedia Enterprise Marketplace API
+  version: 1.0.0
+  description: "OpenAPI definition for Shopedia modern enterprise marketplace, including search, chatbot, subscription, fraud, campaign, warehouse, analytics, and payment modules."
+servers:
+  - url: http://localhost:5000/api
+paths:
+  /auth/register:
+    post:
+      summary: Register user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '201':
+          description: Registered user with JWT token
+  /auth/login:
+    post:
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Successful authentication
+  /products:
+    get:
+      summary: List products with search, filter, sort, and pagination
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: category
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Product listing
+  /search:
+    get:
+      summary: Advanced product search
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: category
+          schema:
+            type: string
+        - in: query
+          name: sort
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Search results with metadata
+    post:
+      summary: Submit advanced search payload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                q:
+                  type: string
+                category:
+                  type: string
+      responses:
+        '200':
+          description: Query result
+  /search/voice:
+    post:
+      summary: Voice-driven product search
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                transcript:
+                  type: string
+      responses:
+        '200':
+          description: Recommended products based on voice
+  /search/image:
+    post:
+      summary: Image search for product discovery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                labels:
+                  type: array
+                  items:
+                    type: string
+                colors:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Visual similarity results
+  /chatbot:
+    post:
+      summary: Ask AI chatbot for support
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+      responses:
+        '200':
+          description: Chatbot reply
+    get:
+      summary: Get chatbot history
+      responses:
+        '200':
+          description: Chat history
+  /subscription/plans:
+    get:
+      summary: List seller subscription plans
+      responses:
+        '200':
+          description: Subscription plan list
+  /subscription:
+    post:
+      summary: Activate subscription for current user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                planId:
+                  type: string
+      responses:
+        '201':
+          description: Created subscription
+    get:
+      summary: List user subscriptions
+      responses:
+        '200':
+          description: Current subscriptions
+  /fraud/alerts:
+    get:
+      summary: Retrieve fraud risk alerts
+      responses:
+        '200':
+          description: Fraud alerts and risk scoring
+  /campaign:
+    get:
+      summary: Retrieve campaign list
+      responses:
+        '200':
+          description: Campaign list
+    post:
+      summary: Create a new sales campaign
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                type:
+                  type: string
+                budget:
+                  type: integer
+      responses:
+        '201':
+          description: Created campaign
+  /campaign/{id}/performance:
+    get:
+      summary: Get campaign performance metrics
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Campaign performance
+  /warehouse/locations:
+    get:
+      summary: List warehouse locations
+      responses:
+        '200':
+          description: Warehouse location list
+  /warehouse/inventory:
+    get:
+      summary: Retrieve warehouse inventory
+      responses:
+        '200':
+          description: Inventory data
+  /warehouse/inventory/reserve:
+    post:
+      summary: Reserve inventory stock
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: integer
+                quantity:
+                  type: integer
+      responses:
+        '200':
+          description: Reserved stock
+  /enterprise/summary:
+    get:
+      summary: Retrieve enterprise summary data
+      responses:
+        '200':
+          description: Enterprise dashboard summary
